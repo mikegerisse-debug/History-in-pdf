@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Best History</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <h1 class="main-title">Best History</h1>
+
+  <form action="/upload" method="post" enctype="multipart/form-data">
+    <input type="file" name="pdf" accept="application/pdf" required>
+    <button type="submit">Ajouter PDF</button>
+  </form>
+
+  <h2>Liste des PDF</h2>
+  <ul id="pdfList"></ul>
+
+  <script>
+    async function loadPDFs() {
+      const res = await fetch('/pdfs');
+      const pdfs = await res.json();
+      const list = document.getElementById('pdfList');
+      list.innerHTML = '';
+      pdfs.forEach(pdf => {
+        const li = document.createElement('li');
+        li.innerHTML = `<a href="/uploads/${pdf}" target="_blank">${pdf}</a>`;
+        list.appendChild(li);
+      });
+    }
+    loadPDFs();
+  </script>
+</body>
+</html>
